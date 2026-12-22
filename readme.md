@@ -11,6 +11,17 @@ A multi-agent pipeline built with LangChain and Streamlit. Four specialized agen
 | 3 | Writer Chain | Drafts a structured research report |
 | 4 | Critic Chain | Reviews the report and gives a score with feedback |
 
+## Tools
+
+The agents use tools defined in `tools.py`. A tool is a function the language model can decide to call.
+
+| Tool | Used by | What it does |
+|------|---------|--------------|
+| Web search | Search Agent | Queries the Tavily API and returns recent, relevant results for a topic |
+| Web scraper | Reader Agent | Opens a given URL and extracts the clean text content of the page |
+
+The agent decides which tool to call and when. The tool returns its output to the agent, which uses it to continue the task.
+
 ## Tech stack
 
 - Python
@@ -21,7 +32,11 @@ A multi-agent pipeline built with LangChain and Streamlit. Four specialized agen
 
 ## Setup
 
-1. Download or clone this repository and open the project folder in a terminal.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/junaida-dev/multi-agent-research-system.git
+   cd multi-agent-research-system
+   ```
 
 2. Create a virtual environment and install dependencies:
    ```bash
@@ -48,6 +63,7 @@ A multi-agent pipeline built with LangChain and Streamlit. Four specialized agen
 ```
 ├── app.py            # Streamlit interface
 ├── agents.py         # Agent and chain definitions
+├── tools.py          # Search and scraping tools used by the agents
 ├── pipeline.py       # Command-line pipeline
 ├── requirements.txt
 ├── .env.example
